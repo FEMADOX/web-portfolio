@@ -1,3 +1,4 @@
+import { getPortfolioRole, portfolioRoleLines } from '@/app/constants'
 import type { CvLocale, Lang, SectionId } from '@/app/types'
 import { CV_FILES } from '@/lib/language'
 
@@ -33,10 +34,10 @@ export const cvI18n: Record<Lang, CvLocale> = {
       contact: 'Contact'
     },
     hero: {
-      titleLineOne: 'Full Stack',
-      titleLineTwo: 'Developer',
+      titleLineOne: portfolioRoleLines.en[0],
+      titleLineTwo: portfolioRoleLines.en[1],
       description:
-        'Full-Stack Developer focused on Python backend (Django/FastAPI) and modern frontend with TypeScript, React, and Next.js. I build scalable, production-ready web applications.',
+        'I build scalable, production-ready web applications with Python (Django and FastAPI) on the backend and TypeScript, React, and Next.js on the frontend.',
       downloadCv: {
         cvLangUrl: CV_FILES.en,
         downloadName: 'Giancarlos-Gonzalez-CV-EN.pdf',
@@ -46,7 +47,7 @@ export const cvI18n: Record<Lang, CvLocale> = {
       }
     },
     sidebar: {
-      jobTitle: 'Full Stack Developer',
+      jobTitle: getPortfolioRole('en'),
       navLabels: {
         summary: 'About Me',
         skills: 'Technical Skills',
@@ -126,10 +127,10 @@ export const cvI18n: Record<Lang, CvLocale> = {
       contact: 'Contacto'
     },
     hero: {
-      titleLineOne: 'Desarrollador',
-      titleLineTwo: 'Full Stack',
+      titleLineOne: portfolioRoleLines.es[0],
+      titleLineTwo: portfolioRoleLines.es[1],
       description:
-        'Desarrollador Full Stack enfocado en backend con Python (Django/FastAPI) y frontend moderno con TypeScript, React y Next.js. Construyo aplicaciones web escalables listas para produccion.',
+        'Construyo aplicaciones web escalables y listas para producción con Python (Django y FastAPI) en el backend y TypeScript, React y Next.js en el frontend.',
       downloadCv: {
         cvLangUrl: CV_FILES.es,
         downloadName: 'Giancarlos-Gonzalez-CV-ES.pdf',
@@ -139,7 +140,7 @@ export const cvI18n: Record<Lang, CvLocale> = {
       }
     },
     sidebar: {
-      jobTitle: 'Desarrollador Full Stack',
+      jobTitle: getPortfolioRole('es'),
       navLabels: {
         summary: 'Sobre Mi',
         skills: 'Habilidades Tecnicas',
@@ -216,10 +217,10 @@ export const cvI18n: Record<Lang, CvLocale> = {
       contact: 'Contato'
     },
     hero: {
-      titleLineOne: 'Desenvolvedor',
-      titleLineTwo: 'Full Stack',
+      titleLineOne: portfolioRoleLines.pt[0],
+      titleLineTwo: portfolioRoleLines.pt[1],
       description:
-        'Desenvolvedor Full Stack com foco em backend Python (Django/FastAPI) e frontend moderno com TypeScript, React e Next.js. Desenvolvo aplicações web escaláveis e prontas para produção.',
+        'Desenvolvo aplicações web escaláveis e prontas para produção com Python (Django e FastAPI) no backend e TypeScript, React e Next.js no frontend.',
       downloadCv: {
         cvLangUrl: CV_FILES.pt,
         downloadName: 'Giancarlos-Gonzalez-CV-PT.pdf',
@@ -229,7 +230,7 @@ export const cvI18n: Record<Lang, CvLocale> = {
       }
     },
     sidebar: {
-      jobTitle: 'Desenvolvedor Full Stack',
+      jobTitle: getPortfolioRole('pt'),
       navLabels: {
         summary: 'Sobre mim',
         skills: 'Habilidades técnicas',

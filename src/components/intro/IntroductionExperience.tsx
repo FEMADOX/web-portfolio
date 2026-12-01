@@ -5,6 +5,7 @@ import { LANGUAGE_CONFIG } from '@/app/constants'
 import useIntroductionCompletion from '@/hooks/useIntroductionCompletion'
 import useIntroductionDialog from '@/hooks/useIntroductionDialog'
 import useIntroductionPreferences from '@/hooks/useIntroductionPreferences'
+import useIntroductionScroll from '@/hooks/useIntroductionScroll'
 import { introCopy } from './copy'
 import IntroductionContent from './IntroductionContent'
 import type { IntroductionExperienceProps } from './types'
@@ -36,6 +37,12 @@ export default function IntroductionExperience({
     commitPreferences: preferences.commit,
     closeDialog: dialog.close
   })
+  useIntroductionScroll(
+    dialog.dialogRef,
+    active && !replay ? dialog.stage : 'closed',
+    () => finish(false),
+    dialog.back
+  )
   const { selected, live } = preferences
   const copy = introCopy[selected.lang]
   const titleId =
@@ -64,6 +71,7 @@ export default function IntroductionExperience({
         {dialog.stage === 'settings' ? copy.settingsTitle : ''}
       </p>
       <IntroductionContent
+        configuring={replay !== null}
         live={live}
         entrances={dialog.entrances}
         scene={dialog.scene}
@@ -80,7 +88,7 @@ export default function IntroductionExperience({
         onThemeChange={preferences.onThemeChange}
         onEffectsChange={preferences.onEffectsChange}
         onSidebarChange={preferences.onSidebarChange}
-        onBack={dialog.back}
+        onBack={() => (replay ? finish(false) : dialog.back())}
       />
     </dialog>
   )

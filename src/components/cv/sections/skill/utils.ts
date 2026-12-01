@@ -1,25 +1,75 @@
 import {
+  AwsIcon,
   BootstrapIcon,
+  ClaudeCodeIcon,
+  CleanArchitectureIcon,
   DjangoIcon,
   DockerIcon,
   FastAPIIcon,
+  GithubCopilotIcon,
   GithubIcon,
   GitIcon,
+  HexagonalArchitectureIcon,
   JavascriptIcon,
+  MvcIcon,
+  MvpIcon,
   MySQLIcon,
   NextJSIcon,
+  NodejsIcon,
+  OddIcon,
+  OnionArchitectureIcon,
   PostgreSQLIcon,
   PythonIcon,
   ReactIcon,
+  SddIcon,
   TailwindIcon,
   TypescriptIcon
 } from '@/components/icons'
-import { type SkillName, skillGroups } from './data'
+import {
+  CodexIcon,
+  ExpressIcon,
+  GeminiIcon,
+  GrokBuildIcon,
+  JestIcon,
+  McpIcon,
+  OllamaIcon,
+  OpenCodeIcon,
+  PlaywrightIcon,
+  PytestIcon,
+  SeleniumIcon,
+  VitestIcon
+} from './brand-icons'
+import type { SkillName } from './data'
+import { DjangorestWordmarkIcon } from './djangorest-wordmark-icon'
 import type { SkillItem } from './types'
 
-const skillIcons = {
+export const skillIcons: Partial<Record<SkillName, SkillItem['icon']>> = {
+  Codex: CodexIcon,
+  'Claude Code': ClaudeCodeIcon,
+  Gemini: GeminiIcon,
+  'GitHub Copilot': GithubCopilotIcon,
+  'Grok Build': GrokBuildIcon,
+  OpenCode: OpenCodeIcon,
+  MCPs: McpIcon,
+  Ollama: OllamaIcon,
+  SDD: SddIcon,
+  ODD: OddIcon,
+  MVC: MvcIcon,
+  MVP: MvpIcon,
+  'Clean Architecture': CleanArchitectureIcon,
+  'Hexagonal Architecture': HexagonalArchitectureIcon,
+  'Onion Architecture': OnionArchitectureIcon,
+  'Node.js': NodejsIcon,
+  'Express.js': ExpressIcon,
+  AWS: AwsIcon,
+  Vitest: VitestIcon,
+  Jest: JestIcon,
+  pytest: PytestIcon,
+  Playwright: PlaywrightIcon,
+  Selenium: SeleniumIcon,
   Python: PythonIcon,
   Django: DjangoIcon,
+  'Django Rest Framework': DjangorestWordmarkIcon,
   FastAPI: FastAPIIcon,
   PostgreSQL: PostgreSQLIcon,
   MySQL: MySQLIcon,
@@ -32,9 +82,4 @@ const skillIcons = {
   Docker: DockerIcon,
   Git: GitIcon,
   Github: GithubIcon
-} satisfies Record<SkillName, SkillItem['icon']>
-
-export const skills = skillGroups.map(group => ({
-  label: group.label,
-  skills: group.names.map(name => ({ name, icon: skillIcons[name] }))
-}))
+}

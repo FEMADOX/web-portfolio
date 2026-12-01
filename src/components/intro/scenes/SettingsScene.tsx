@@ -14,6 +14,7 @@ export default function SettingsScene({
   theme,
   sidebarMode,
   effectsEnabled,
+  configuring,
   animate: reveal,
   onBack,
   onEnter,
@@ -40,7 +41,7 @@ export default function SettingsScene({
             onClick={onBack}
             className="-my-3 min-h-11 px-2 underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-ring"
           >
-            ← {copy.back}
+            ← {configuring ? copy.cancel : copy.back}
           </button>
         </div>
         <p className="max-w-80 text-[clamp(1.4rem,2.4vw,2.75rem)] font-black uppercase leading-none tracking-tighter">
@@ -60,10 +61,12 @@ export default function SettingsScene({
       </motion.aside>
 
       <div className="min-w-0">
-        <p className="mb-3 font-mono text-[10px] text-muted-foreground">
-          <span aria-hidden="true">↑ </span>
-          {copy.scrollToIdentity}
-        </p>
+        {!configuring && (
+          <p className="mb-3 font-mono text-[10px] text-muted-foreground">
+            <span aria-hidden="true">↑ </span>
+            {copy.scrollToIdentity}
+          </p>
+        )}
         <motion.section
           {...introEntrance(reveal, 0.04, 'frame')}
           className="border-2 border-foreground bg-background p-4 shadow-[4px_4px_0_var(--foreground)] sm:p-6"
@@ -79,10 +82,12 @@ export default function SettingsScene({
               tabIndex={-1}
               className="text-2xl font-black uppercase leading-none tracking-tighter outline-none sm:text-3xl xl:text-4xl"
             >
-              {copy.settingsTitle}
+              {configuring ? copy.configure : copy.settingsTitle}
             </motion.h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              {copy.settingsDescription}
+              {configuring
+                ? copy.configureDescription
+                : copy.settingsDescription}
             </p>
           </div>
           <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
@@ -114,7 +119,7 @@ export default function SettingsScene({
             onClick={onEnter}
             className="w-full sm:w-auto sm:min-w-70"
           >
-            {copy.enter}
+            {configuring ? copy.save : copy.enter}
             <span aria-hidden="true" className="text-xl">
               →
             </span>
@@ -124,7 +129,7 @@ export default function SettingsScene({
             onClick={onSkip}
             className="min-h-11 px-2 font-mono text-xs font-bold uppercase underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ring"
           >
-            {copy.skip}
+            {configuring ? copy.cancel : copy.skip}
           </button>
           <p className="text-center font-mono text-[10px] text-muted-foreground">
             {copy.changeLater}

@@ -13,6 +13,7 @@ export default function IntroScenes(props: IntroScenesProps) {
       animate={reveal}
       onConfigure={props.onConfigure}
       onBack={props.onBack}
+      configuring={props.configuring}
     >
       {props.scene === 'identity' ? (
         <IdentityScene

@@ -6,21 +6,32 @@ import {
 } from '@boxicons/react'
 import type { Icon, IconProps } from '@tabler/icons-react'
 import {
+  IconAutomation,
+  IconBrandAws,
   IconBrandBootstrap,
   IconBrandDjango,
   IconBrandDocker,
   IconBrandGit,
   IconBrandGithub,
+  IconBrandGithubCopilot,
   IconBrandJavascript,
   IconBrandMysql,
   IconBrandNextjs,
+  IconBrandNodejs,
   IconBrandPython,
   IconBrandReact,
   IconBrandTailwind,
-  IconBrandTypescript
+  IconBrandTypescript,
+  IconChecklist,
+  IconHexagon,
+  IconHierarchy2,
+  IconLayersIntersect,
+  IconSitemap,
+  IconTarget
 } from '@tabler/icons-react'
 
-import type { ComponentType, CSSProperties } from 'react'
+import type { ComponentType, CSSProperties, SVGProps } from 'react'
+import type { JSX } from 'react/jsx-runtime'
 
 export type AppIconProps = IconProps & {
   size?: IconSize | number
@@ -109,6 +120,10 @@ export const PythonIcon = createTablerAppIcon(IconBrandPython, {
   color: '#3776AB'
 })
 
+export const NodejsIcon = createTablerAppIcon(IconBrandNodejs, {
+  color: '#5FA04E'
+})
+
 export const DjangoIcon = createTablerAppIcon(IconBrandDjango, {
   color: '#092E20'
 })
@@ -163,4 +178,62 @@ export const GithubIcon = createTablerAppIcon(IconBrandGithub, {
 
 export const DockerIcon = createTablerAppIcon(IconBrandDocker, {
   color: '#2496ED'
+})
+
+export const GithubCopilotIcon = createTablerAppIcon(IconBrandGithubCopilot, {
+  color: 'currentColor'
+})
+
+export const ClaudeCodeIcon = (
+  props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>
+) => {
+  return (
+    <svg
+      role="img"
+      viewBox="-1 -1 26 26"
+      xmlns="http://www.w3.org/2000/svg"
+      width={30}
+      height={30}
+      fill="none"
+      stroke="#D97757"
+      strokeWidth={1.6}
+      strokeLinejoin="round"
+      {...props}
+    >
+      <title>Claude Code</title>
+      <path d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z" />
+    </svg>
+  )
+}
+
+export const SddIcon = createTablerAppIcon(IconChecklist, {
+  color: 'currentColor'
+})
+
+export const OddIcon = createTablerAppIcon(IconAutomation, {
+  color: 'currentColor'
+})
+
+export const MvcIcon = createTablerAppIcon(IconSitemap, {
+  color: 'currentColor'
+})
+
+export const MvpIcon = createTablerAppIcon(IconHierarchy2, {
+  color: 'currentColor'
+})
+
+export const CleanArchitectureIcon = createTablerAppIcon(IconLayersIntersect, {
+  color: 'currentColor'
+})
+
+export const HexagonalArchitectureIcon = createTablerAppIcon(IconHexagon, {
+  color: 'currentColor'
+})
+
+export const OnionArchitectureIcon = createTablerAppIcon(IconTarget, {
+  color: 'currentColor'
+})
+
+export const AwsIcon = createTablerAppIcon(IconBrandAws, {
+  color: '#FF9900'
 })

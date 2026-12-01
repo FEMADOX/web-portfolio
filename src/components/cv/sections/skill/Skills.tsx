@@ -5,10 +5,10 @@ export const SkillsComponent = ({ skills }: SkillsComponentProps) => (
     {skills.map(({ name, icon: Icon }) => (
       <div
         key={name}
-        className={`flex items-center gap-2 px-3 py-2.5 border-2 border-border bg-card elevation-animation shadow-sm`}
+        className="flex min-h-13.5 items-center gap-2 px-3 py-2.5 border-2 border-border bg-card elevation-animation shadow-sm"
       >
-        <Icon className="shrink-0" />
-        <span className="text-xs font-black text-foreground uppercase">
+        {Icon && <Icon aria-hidden="true" className="shrink-0" />}
+        <span className="min-w-0 wrap-break-word text-xs font-black text-foreground">
           {name}
         </span>
       </div>

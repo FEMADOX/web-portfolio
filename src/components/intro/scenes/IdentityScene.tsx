@@ -69,8 +69,8 @@ export default function IdentityScene({
         {...introEntrance(reveal, 0.28)}
         className="mt-12 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
       >
-        <IntroActionButton onClick={onConfigure}>
-          {copy.configure}
+        <IntroActionButton onClick={onSkip}>
+          {copy.skip}
           <span
             aria-hidden="true"
             className="text-xl transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none in-data-[visual-effects=paused]:transition-none"
@@ -78,8 +78,8 @@ export default function IdentityScene({
             →
           </span>
         </IntroActionButton>
-        <IntroActionButton onClick={onSkip} variant="surface">
-          {copy.skip}
+        <IntroActionButton onClick={onConfigure} variant="surface">
+          {copy.configure}
           <span aria-hidden="true" className="text-lg">
             ›
           </span>
@@ -98,7 +98,7 @@ export default function IdentityScene({
           >
             <ArrowDown />
           </motion.span>
-          {copy.scrollToSettings}
+          {copy.scrollToEnter}
         </p>
       </motion.div>
     </main>
