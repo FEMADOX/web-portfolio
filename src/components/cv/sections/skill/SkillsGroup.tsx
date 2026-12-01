@@ -4,7 +4,7 @@ import type { SkillsGroupProps } from './types'
 export const SkillsGroup = ({ label, skills }: SkillsGroupProps) => (
   <div className="group/skill-group" key={label}>
     {/* Label colors should change on parent hover */}
-    <span
+    <h3
       className={`
         inline-block mb-2 text-[10px] font-black uppercase tracking-widest 
         text-muted-foreground border border-border px-2 py-0.5 
@@ -12,7 +12,7 @@ export const SkillsGroup = ({ label, skills }: SkillsGroupProps) => (
       `}
     >
       {label}
-    </span>
+    </h3>
     <SkillsComponent skills={skills} />
   </div>
 )

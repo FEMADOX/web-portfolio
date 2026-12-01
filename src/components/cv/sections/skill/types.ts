@@ -3,13 +3,7 @@ import type { AppIconProps } from '@/components/icons'
 
 export type SkillItem = {
   readonly name: string
-  readonly icon: (props: AppIconProps) => JSX.Element
-}
-
-export type SkillsByGroup = {
-  readonly backend: readonly SkillItem[]
-  readonly frontend: readonly SkillItem[]
-  readonly extras: readonly SkillItem[]
+  readonly icon?: (props: AppIconProps) => JSX.Element
 }
 
 export type SkillsComponentProps = {

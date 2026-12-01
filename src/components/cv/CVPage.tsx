@@ -56,7 +56,7 @@ const CVPage = ({ lang = 'en' }: Props) => {
       }
     >
       <HeroSection hero={hero} />
-      <SkillsSection sectionTitle={skillsTitle} />
+      <SkillsSection sectionTitle={skillsTitle} lang={lang} />
       <ProjectsSection
         lang={lang}
         sectionTitle={projectsTitle}
