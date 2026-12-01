@@ -1,6 +1,15 @@
 import type { Lang } from './types'
 
-export const SITE_URL = 'https://giancarlos-portfolio.vercel.app'
+export const SITE_URL = 'https://giancarlos.is-a.dev'
+
+export const portfolioRoleLines = {
+  en: ['Software', 'Engineer'],
+  es: ['Ingeniero', 'de software'],
+  pt: ['Engenheiro', 'de software']
+} as const satisfies Record<Lang, readonly [string, string]>
+
+export const getPortfolioRole = (lang: Lang) =>
+  portfolioRoleLines[lang].join(' ')
 
 export const LANGUAGE_CHOICE_KEY = 'portfolio-language-choice'
 

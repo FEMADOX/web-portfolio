@@ -1,26 +1,20 @@
 import { NextResponse } from 'next/server'
+import { getPortfolioRole } from '@/app/constants'
 import type { Lang } from '@/app/types'
 import { getDocumentLang, getLanguagePath, isLang } from '@/lib/language'
 
-const labels: Record<
-  Lang,
-  { name: string; shortName: string; description: string }
-> = {
+const labels: Record<Lang, { shortName: string; description: string }> = {
   en: {
-    name: 'Giancarlos Gonzalez | Web Developer',
     shortName: 'GG Portfolio',
-    description: 'Full Stack developer portfolio by Giancarlos Gonzalez.'
+    description: 'Portfolio by Giancarlos Gonzalez.'
   },
   es: {
-    name: 'Giancarlos Gonzalez | Desarrollador Web',
     shortName: 'Portafolio GG',
-    description: 'Portafolio de desarrollo Full Stack de Giancarlos Gonzalez.'
+    description: 'Portafolio de Giancarlos Gonzalez.'
   },
   pt: {
-    name: 'Giancarlos Gonzalez | Desenvolvedor Web',
     shortName: 'Portfólio GG',
-    description:
-      'Portfólio de desenvolvimento Full Stack de Giancarlos Gonzalez.'
+    description: 'Portfólio de Giancarlos Gonzalez.'
   }
 }
 
@@ -32,12 +26,13 @@ export async function GET(
   if (!isLang(lang)) {
     return new Response(null, { status: 404 })
   }
-  const { name, shortName, description } = labels[lang]
+  const { shortName, description } = labels[lang]
+  const role = getPortfolioRole(lang)
   return NextResponse.json(
     {
-      name,
+      name: `Giancarlos Gonzalez | ${role}`,
       short_name: shortName,
-      description,
+      description: `${role}. ${description}`,
       lang: getDocumentLang(lang),
       start_url: getLanguagePath(lang),
       display: 'standalone',
