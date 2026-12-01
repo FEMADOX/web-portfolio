@@ -1,4 +1,4 @@
-import { DjangoIcon, type AppIconProps } from '@/components/icons'
+import { type AppIconProps, DjangoIcon } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
 export const DjangorestWordmarkIcon = ({ className }: AppIconProps) => (
