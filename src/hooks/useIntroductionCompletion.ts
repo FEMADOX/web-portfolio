@@ -6,7 +6,12 @@ import type {
   IntroductionExperienceProps,
   IntroductionPreferences
 } from '@/components/intro/types'
-import { completeIntroduction } from '@/lib/introduction'
+import {
+  completeIntroduction,
+  markExperienceHintSeen,
+  queueIntroductionReturn,
+  restoreIntroductionReturn
+} from '@/lib/introduction'
 import { getLanguagePath } from '@/lib/language'
 import { getLocalizedPathname } from '@/lib/projectPaths'
 
@@ -33,45 +38,27 @@ export default function useIntroductionCompletion({
     if (completed.current) return
     completed.current = true
     const choice = resolvePreferences(save)
+    if (save) markExperienceHintSeen()
     commitPreferences(choice, save)
     completeIntroduction()
     closeDialog()
     onComplete()
-    if (replay) {
-      requestAnimationFrame(() => {
-        window.scrollTo({
-          left: replay.scrollX,
-          top: replay.scrollY,
-          behavior: 'instant'
-        })
-        if (save && choice.lang !== lang) {
-          router.replace(
-            `${getLocalizedPathname(replay.pathname, choice.lang)}${window.location.search}${window.location.hash}`,
-            { scroll: false }
-          )
-        } else {
-          // Allow the restored content-visibility subtree to become focusable.
-          requestAnimationFrame(() => {
-            if (replay.trigger.isConnected)
-              replay.trigger.focus({ preventScroll: true })
-          })
-        }
-      })
-      return
-    }
-    if (window.location.pathname !== getLanguagePath(choice.lang)) {
+    const pathname = replay
+      ? save && choice.lang !== lang
+        ? getLocalizedPathname(replay.pathname, choice.lang)
+        : replay.pathname
+      : getLanguagePath(choice.lang)
+    queueIntroductionReturn({
+      pathname,
+      scrollX: replay?.scrollX ?? 0,
+      scrollY: replay?.scrollY ?? 0,
+      trigger: replay?.trigger ?? null
+    })
+    if (window.location.pathname !== pathname)
       router.replace(
-        `${getLanguagePath(choice.lang)}${window.location.search}`,
+        `${pathname}${window.location.search}${replay ? window.location.hash : ''}`,
         { scroll: false }
       )
-    } else {
-      requestAnimationFrame(() => {
-        const main = document.querySelector<HTMLElement>('main')
-        if (main) {
-          if (!main.hasAttribute('tabindex')) main.tabIndex = -1
-          main.focus({ preventScroll: true })
-        }
-      })
-    }
+    else restoreIntroductionReturn(pathname)
   }
 }

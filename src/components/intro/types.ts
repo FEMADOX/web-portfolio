@@ -21,6 +21,7 @@ export interface IntroductionExperienceProps {
 }
 
 export interface IntroScenesProps {
+  configuring?: boolean
   titleId?: string
   scene: IntroductionScene
   lang: Lang

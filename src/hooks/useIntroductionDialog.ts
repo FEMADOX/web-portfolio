@@ -9,7 +9,6 @@ import {
   type IntroductionReplayRequest,
   useIntroductionStage
 } from '@/contexts/IntroductionContext'
-import useIntroductionScroll from './useIntroductionScroll'
 
 interface Options {
   active: boolean
@@ -47,9 +46,6 @@ export default function useIntroductionDialog({
     },
     [setStage, stage]
   )
-  const advance = useCallback(() => changeScene('settings'), [changeScene])
-  const retreat = useCallback(() => changeScene('identity'), [changeScene])
-  useIntroductionScroll(dialogRef, active ? stage : 'closed', advance, retreat)
 
   useEffect(() => {
     if (!active) return
@@ -66,14 +62,9 @@ export default function useIntroductionDialog({
     setCursorTarget(dialog)
     dialog.focus({ preventScroll: true })
     root.style.overflow = 'hidden'
-    const original = initializePreferences()
+    initializePreferences()
     const firstScene =
-      requestedScene.current ??
-      (replay ||
-      (original.effectsEnabled &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-        ? 'identity'
-        : 'settings')
+      requestedScene.current ?? (replay ? 'settings' : 'identity')
     root.dataset.introductionScene = firstScene
     setStage(firstScene)
 

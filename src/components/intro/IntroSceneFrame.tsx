@@ -5,7 +5,7 @@ import type { IntroScenesProps } from './types'
 
 type Props = Pick<
   IntroScenesProps,
-  'scene' | 'lang' | 'animate' | 'onConfigure' | 'onBack'
+  'scene' | 'lang' | 'animate' | 'onConfigure' | 'onBack' | 'configuring'
 > & { children: ReactNode }
 
 export default function IntroSceneFrame({
@@ -14,6 +14,7 @@ export default function IntroSceneFrame({
   animate: reveal,
   onConfigure,
   onBack,
+  configuring,
   children
 }: Props) {
   const copy = introCopy[lang]
@@ -31,13 +32,15 @@ export default function IntroSceneFrame({
           />
           GG {'//'} {copy.portfolio}
         </div>
-        <SceneNavigation
-          scene={scene}
-          labels={copy}
-          label={copy.dialogLabel}
-          animate={reveal}
-          onSelect={next => (next === 'settings' ? onConfigure() : onBack())}
-        />
+        {!configuring && (
+          <SceneNavigation
+            scene={scene}
+            labels={copy}
+            label={copy.dialogLabel}
+            animate={reveal}
+            onSelect={next => (next === 'settings' ? onConfigure() : onBack())}
+          />
+        )}
       </header>
 
       {children}
@@ -50,9 +53,11 @@ export default function IntroSceneFrame({
           />
           {copy.journey}
         </span>
-        <span className="shrink-0 border border-foreground px-2 py-0.5">
-          [ {settings ? '02' : '01'} / 02 ]
-        </span>
+        {!configuring && (
+          <span className="shrink-0 border border-foreground px-2 py-0.5">
+            [ {settings ? '02' : '01'} / 02 ]
+          </span>
+        )}
       </footer>
     </div>
   )

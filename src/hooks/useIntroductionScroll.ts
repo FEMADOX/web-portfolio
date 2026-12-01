@@ -9,6 +9,33 @@ const WHEEL_GESTURE_GAP = 300
 const WHEEL_THRESHOLD = 48
 const TOUCH_THRESHOLD = 36
 
+function consumeWheelInertia() {
+  let timer: ReturnType<typeof setTimeout>
+  const stop = (event: WheelEvent) => {
+    if (event.ctrlKey) return
+    event.preventDefault()
+    clearTimeout(timer)
+    timer = setTimeout(cleanup, WHEEL_GESTURE_GAP)
+  }
+  const cleanup = () => window.removeEventListener('wheel', stop, true)
+  window.addEventListener('wheel', stop, { passive: false, capture: true })
+  timer = setTimeout(cleanup, WHEEL_GESTURE_GAP)
+}
+
+function consumeTouchRemainder() {
+  const stop = (event: TouchEvent) => {
+    if (event.cancelable) event.preventDefault()
+  }
+  const cleanup = () => {
+    window.removeEventListener('touchmove', stop, true)
+    window.removeEventListener('touchend', cleanup)
+    window.removeEventListener('touchcancel', cleanup)
+  }
+  window.addEventListener('touchmove', stop, { passive: false, capture: true })
+  window.addEventListener('touchend', cleanup, { once: true })
+  window.addEventListener('touchcancel', cleanup, { once: true })
+}
+
 type WheelGesture = {
   lastAt: number
   direction: number
@@ -110,6 +137,7 @@ export default function useIntroductionScroll(
       event.preventDefault()
       if (wheel.distance >= WHEEL_THRESHOLD) {
         wheel.consumed = true
+        if (stage === 'identity') consumeWheelInertia()
         changeScene()
       }
     }
@@ -163,6 +191,7 @@ export default function useIntroductionScroll(
       if (event.cancelable) event.preventDefault()
       if (Math.abs(distance) < TOUCH_THRESHOLD) return
       gesture.consumed = true
+      if (stage === 'identity') consumeTouchRemainder()
       changeScene()
     }
 
@@ -179,7 +208,7 @@ export default function useIntroductionScroll(
       const eligible =
         stage === 'identity'
           ? !event.shiftKey &&
-            ['ArrowDown', 'PageDown', ' '].includes(event.key)
+            ['ArrowDown', 'PageDown', 'End', ' '].includes(event.key)
           : dialog.scrollTop <= 1 &&
             (['ArrowUp', 'PageUp', 'Home'].includes(event.key) ||
               (event.key === ' ' && event.shiftKey))

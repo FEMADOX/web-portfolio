@@ -1,9 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { runInNewContext } from 'node:vm'
 import {
+  EXPERIENCE_HINT_DELAY,
+  EXPERIENCE_HINT_STORAGE_KEY,
+  hasSeenExperienceHint,
   INTRODUCTION_STORAGE_KEY,
   introductionPreferenceScript,
-  isIntroductionRoute
+  isExperienceHintEligible,
+  isIntroductionRoute,
+  markExperienceHintSeen
 } from '../src/lib/introduction'
 
 interface PreferenceScriptOptions {
@@ -70,6 +75,54 @@ describe('first-visit presentation eligibility', () => {
   })
 })
 
+describe('experience discovery hint', () => {
+  test('waits three minutes and is eligible only on a visible homepage without an intro or modal', () => {
+    expect(EXPERIENCE_HINT_DELAY).toBe(180000)
+    for (const pathname of ['/', '/en', '/es', '/pt/']) {
+      expect(isExperienceHintEligible(pathname, true, true, false)).toBe(true)
+      expect(isExperienceHintEligible(pathname, false, true, false)).toBe(false)
+      expect(isExperienceHintEligible(pathname, true, false, false)).toBe(false)
+      expect(isExperienceHintEligible(pathname, true, true, true)).toBe(false)
+    }
+    expect(
+      isExperienceHintEligible('/en/projects/dulces-flares', true, true, false)
+    ).toBe(false)
+  })
+
+  test('remembers discovery using session storage and memory when persistent storage is blocked', () => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'window')
+    const values = new Map<string, string>()
+    const denied = () => {
+      throw new Error('Storage access denied')
+    }
+    const fallback = {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value)
+    }
+    const browser = {
+      localStorage: { getItem: denied, setItem: denied },
+      sessionStorage: fallback
+    }
+    Object.defineProperty(globalThis, 'window', {
+      value: browser,
+      configurable: true
+    })
+    try {
+      expect(hasSeenExperienceHint()).toBe(false)
+      values.set(EXPERIENCE_HINT_STORAGE_KEY, 'seen')
+      expect(hasSeenExperienceHint()).toBe(true)
+      values.clear()
+      markExperienceHintSeen()
+      expect(values.get(EXPERIENCE_HINT_STORAGE_KEY)).toBe('seen')
+      values.clear()
+      expect(hasSeenExperienceHint()).toBe(true)
+    } finally {
+      if (original) Object.defineProperty(globalThis, 'window', original)
+      else Reflect.deleteProperty(globalThis, 'window')
+    }
+  })
+})
+
 describe('first-paint presentation preference', () => {
   test('starts unseen root and localized home pages in the identity scene', () => {
     for (const pathname of ['/', '/en', '/es', '/pt']) {
@@ -109,7 +162,7 @@ describe('first-paint presentation preference', () => {
     )
   })
 
-  test('starts in settings when visual effects are off or reduced motion is preferred', () => {
+  test('keeps the identity scene when visual effects are off or reduced motion is preferred', () => {
     const disabledEffects = runPreferenceScript({
       pathname: '/en',
       local: { 'portfolio-visual-effects-v1': 'off' }
@@ -119,8 +172,8 @@ describe('first-paint presentation preference', () => {
       reducedMotion: true
     })
 
-    expect(disabledEffects.introductionScene).toBe('settings')
-    expect(reducedMotion.introductionScene).toBe('settings')
+    expect(disabledEffects.introductionScene).toBe('identity')
+    expect(reducedMotion.introductionScene).toBe('identity')
   })
 
   test('remains safe and presents the identity scene when storage is denied', () => {

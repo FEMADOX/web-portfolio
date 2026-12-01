@@ -17,6 +17,7 @@ import {
   hasCompletedIntroduction,
   isIntroductionRoute
 } from '@/lib/introduction'
+import ExperienceHint from './ExperienceHint'
 
 let activateIntroduction = () => {}
 const introductionActivation = new Promise<void>(resolve => {
@@ -108,6 +109,11 @@ export default function PortfolioIntroduction({ lang }: { lang: Lang }) {
     entryPath === null ||
     (entryPath !== undefined && entryPath !== pathname)
   )
-    return null
-  return experience
+    return <ExperienceHint lang={lang} />
+  return (
+    <>
+      {experience}
+      <ExperienceHint lang={lang} />
+    </>
+  )
 }

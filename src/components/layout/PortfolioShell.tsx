@@ -3,6 +3,7 @@
 import {
   type ComponentProps,
   type ReactNode,
+  useEffect,
   useId,
   useRef,
   ViewTransition
@@ -12,6 +13,7 @@ import { DesktopControlsDock } from '@/components/cv/DesktopControlsDock'
 import { Footer } from '@/components/cv/Footer'
 import { useLanguageContext } from '@/contexts/LanguageContext'
 import useSidebarEntrance from '@/hooks/useSidebarEntrance'
+import { restoreIntroductionReturn } from '@/lib/introduction'
 import { cn } from '@/lib/utils'
 import SidebarToggle from './SidebarToggle'
 
@@ -44,7 +46,15 @@ const PortfolioShell = ({
   const { controls, theme, footer } = getCvLocale(lang)
   const sidebarId = `portfolio-sidebar-${useId()}`
   const sidebarRef = useRef<HTMLDivElement>(null)
+  const shellRef = useRef<HTMLDivElement>(null)
   useSidebarEntrance(sidebarRef, 'sidebar')
+  useEffect(() => {
+    const shell = shellRef.current
+    const pathname = window.location.pathname
+    if (shell && (pathname === '/' || pathname.split('/')[1] === lang)) {
+      restoreIntroductionReturn(pathname, shell)
+    }
+  }, [lang])
 
   return (
     <ViewTransition
@@ -62,6 +72,7 @@ const PortfolioShell = ({
     >
       <div
         {...props}
+        ref={shellRef}
         className={cn('min-h-screen text-foreground antialiased', className)}
       >
         {overlay}

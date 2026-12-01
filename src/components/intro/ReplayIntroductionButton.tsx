@@ -1,20 +1,15 @@
 'use client'
 
-import { RotateCcw } from 'lucide-react'
+import { Settings2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useIntroductionStage } from '@/contexts/IntroductionContext'
 import { useLanguageContext } from '@/contexts/LanguageContext'
-
-const labels = {
-  en: 'Replay introduction',
-  es: 'Volver a ver la intro',
-  pt: 'Rever apresentação'
-} as const
+import { introCopy } from './copy'
 
 export default function ReplayIntroductionButton() {
   const lang = useLanguageContext()
   const { replayRequest, replayIntroduction } = useIntroductionStage()
-  const label = labels[lang]
+  const label = introCopy[lang].configure
 
   return (
     <Button
@@ -28,9 +23,11 @@ export default function ReplayIntroductionButton() {
       title={label}
       data-introduction-replay
       disabled={replayRequest !== null}
-      onClick={event => replayIntroduction(event.currentTarget)}
+      onClick={event => {
+        replayIntroduction(event.currentTarget)
+      }}
     >
-      <RotateCcw aria-hidden="true" />
+      <Settings2 aria-hidden="true" />
     </Button>
   )
 }
