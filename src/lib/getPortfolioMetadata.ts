@@ -6,17 +6,17 @@ import { getPortfolioRole, LANGUAGE_CONFIG } from '@/app/constants'
 const seo = {
   en: {
     description:
-      'Web applications with Python (Django and FastAPI), TypeScript, React, and Next.js.',
+      'Software development portfolio of Giancarlos Gonzalez. Explore web projects built with Python, Django, FastAPI, React, TypeScript, and Next.js.',
     imageAlt: 'Giancarlos Gonzalez portfolio'
   },
   es: {
     description:
-      'Aplicaciones web con Python (Django y FastAPI), TypeScript, React y Next.js.',
+      'Portafolio de Giancarlos Gonzalez. Explora proyectos web con Python, Django, FastAPI, React, TypeScript y Next.js.',
     imageAlt: 'Portafolio de Giancarlos Gonzalez'
   },
   pt: {
     description:
-      'Aplicações web com Python (Django e FastAPI), TypeScript, React e Next.js.',
+      'Portfólio de Giancarlos Gonzalez. Conheça projetos web com Python, Django, FastAPI, React, TypeScript e Next.js.',
     imageAlt: 'Portfólio de Giancarlos Gonzalez'
   }
 } satisfies Record<
@@ -34,7 +34,7 @@ export const getPortfolioPreviewImage = (lang: Lang) => ({
 const getPortfolioMetadata = (lang: Lang): Metadata => {
   const role = getPortfolioRole(lang)
   const title = `Giancarlos Gonzalez | ${role}`
-  const description = `${role}. ${seo[lang].description}`
+  const description = seo[lang].description
   const image = getPortfolioPreviewImage(lang)
   return {
     title,
